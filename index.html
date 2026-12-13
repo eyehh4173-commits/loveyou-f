@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عيد ميلاد سعيد يا أم مراد 👑❤️</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:radial-gradient(ellipse at top,#2a081d 0%,#0f0514 55%,#050208 100%);color:#fff;min-height:100vh;overflow-x:hidden;position:relative}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.glow{position:fixed;inset:0;background:radial-gradient(circle at 20% 25%,rgba(255,42,109,.18),transparent 45%),radial-gradient(circle at 80% 75%,rgba(255,215,0,.14),transparent 50%);z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.card{width:100%;max-width:430px;background:rgba(22,10,28,.82);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:30px;padding:38px 25px;text-align:center;border:1px solid rgba(255,215,0,.35);box-shadow:0 25px 60px rgba(0,0,0,.9),inset 0 1px 1px rgba(255,255,255,.2)}
+.crown{font-size:52px;display:inline-block;animation:flt 3s ease-in-out infinite;margin-bottom:10px}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.title{font-size:27px;font-weight:900;background:linear-gradient(to right,#fff,#ffd700,#ff6b9d,#fff);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shn 3.5s linear infinite;margin-bottom:8px}
+@keyframes shn{to{background-position:200% center}}
+.sub{color:#e2d1e8;font-size:14.5px;margin-bottom:22px;line-height:1.6}
+input{width:100%;padding:15px;border-radius:16px;border:1.5px solid rgba(255,215,0,.35);background:rgba(0,0,0,.55);color:#ffd700;font-size:19px;font-weight:700;text-align:center;outline:none;transition:.3s;margin-bottom:16px;letter-spacing:2px}
+input::placeholder{color:rgba(255,255,255,.45);letter-spacing:0;font-size:14px;font-weight:400}
+input:focus{border-color:#ff2a6d;box-shadow:0 0 20px rgba(255,42,109,.45)}
+.btn{width:100%;padding:15px;border-radius:16px;border:none;background:linear-gradient(135deg,#e11d48,#ff4d8d,#f59e0b);background-size:200% auto;color:#fff;font-size:17px;font-weight:900;cursor:pointer;transition:.4s;box-shadow:0 10px 25px rgba(225,29,72,.4)}
+.btn:hover{background-position:right center;transform:translateY(-2px)}
+.err{color:#ff5c77;font-size:13.5px;margin-top:12px;display:none;font-weight:700}
+#main{display:none;max-width:760px;animation:pop .8s cubic-bezier(.16,1,.3,1)}
+@keyframes pop{from{opacity:0;transform:scale(.93) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.top-icons{font-size:24px;letter-spacing:6px;margin-bottom:8px}
+.cnt-box{background:rgba(0,0,0,.45);border:1px solid rgba(255,215,0,.25);border-radius:20px;padding:18px 12px;margin:18px 0}
+.cnt-lbl{font-size:14px;color:#ffd700;font-weight:700;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.unit{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(0,0,0,.6));border:1px solid rgba(255,107,157,.3);border-radius:14px;padding:10px 4px}
+.unit span{display:block;font-size:21px;font-weight:900;color:#ff8da1}
+.unit small{font-size:11.5px;color:#d8c8de}
+.msg-box{background:rgba(12,5,18,.8);border-radius:22px;padding:24px 20px;margin-top:18px;text-align:right;line-height:2.1;font-size:15.5px;color:#f8f0fa;border-right:4px solid #ffd700;max-height:430px;overflow-y:auto}
+.msg-box::-webkit-scrollbar{width:5px}
+.msg-box::-webkit-scrollbar-thumb{background:linear-gradient(#e11d48,#ffd700);border-radius:10px}
+.from-top{font-size:18px;font-weight:900;color:#ffd700;margin-bottom:14px;display:inline-block;border-bottom:1px dashed rgba(255,215,0,.4);padding-bottom:4px}
+.msg-box p{margin-bottom:14px}
+.sig-en{margin-top:20px;padding-top:12px;border-top:1px dashed rgba(255,215,0,.35);text-align:left;direction:ltr;font-size:21px;font-weight:900;background:linear-gradient(45deg,#ffd700,#ff8da1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+@media(max-width:600px){.grid{grid-template-columns:repeat(3,1fr)}.title{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<canvas id="bg"></canvas>
+
+<div class="wrap">
+  <div id="lock" class="card">
+    <div class="crown">👑🎂</div>
+    <div class="title">كل سنة وإنتي أميرتي</div>
+    <p class="sub">في رسالة متشالة ليكي من قلبي بمناسبة عيد ميلادك الـ 17.. اكتبي الباسورد عشان تفتحيها ✨🌹</p>
+    <input type="text" id="pw" placeholder="اكتبي الباسورد هنا..." onkeydown="if(event.key==='Enter')openGift()">
+    <button class="btn" onclick="openGift()">افتحي هديتك يا قمر 🎁❤️</button>
+    <div id="err" class="err">الباسورد غلط يا رخمة.. جربي تاني 😉❤️</div>
+  </div>
+
+  <div id="main" class="card">
+    <div class="top-icons">🌹 👑 🎂 ✨ 💐 🎉</div>
+    <div class="title">عيد ميلاد سعيد يا أم مراد</div>
+
+    <div class="cnt-box">
+      <div class="cnt-lbl">عدّاد حكايتنا من يوم 16/8/2026 ومكملين العمر كله ♾️❤️</div>
+      <div class="grid">
+        <div class="unit"><span id="y">0</span><small>سنة</small></div>
+        <div class="unit"><span id="m">0</span><small>شهور</small></div>
+        <div class="unit"><span id="d">0</span><small>أيام</small></div>
+        <div class="unit"><span id="h">00</span><small>ساعات</small></div>
+        <div class="unit"><span id="i">00</span><small>دقائق</small></div>
+        <div class="unit"><span id="s">00</span><small>ثواني</small></div>
+      </div>
+    </div>
+
+    <div class="msg-box">
+      <div class="from-top">حبيبك أبو مراد 👑❤️</div>
+      <p>كل سنة وإنتي معايا وطيبة يا أغلى من عنيا 🎂🥳، ربنا يخليكي ليا يا عمري وتفضلي معايا لآخر العمر ♾️❤️. أحب أقولك إن إنتي أحلى وأجمل حد في حياتي دي والله 🌸✨، ربنا يخليكي ليا وربنا يعلم أنا بحبك قد إيه 🥹♥️، والله مش عايز غيرك ولا هيكون في غيرك أنا عايزك إنتي وبس 💍🫂.</p>
+      <p>وإن شاء الله يا بنوتي ربنا يستجاب للدعاء بتاعنا ونكون من نصيب بعض إن شاء الله 🤲✨، ونعيش مع بعض أحلى أيام حياتنا ونجيب مراد وحلا 👶👧❤️، ونعيش أجمل وأحلى أيام ونفضل نرخم على بعض طول العمر 😂🥰. وإن شاء الله أشوفك أحسن دكتورة في الدنيا دي كلها 🩺👩‍⚕️✨، ونعيش أجمل وأحلى أيام حياتنا كده وأشوفك فرحانة على طول وكويسة وتحت عيني 👀♥️.</p>
+      <p>هو آه فرق المسافات دلوقتي بعيد، بس إن شاء الله يجي اليوم اللي نكون فيه من نصيب بعض وتكوني في حضني 🫂❤️، وأفضل أبوس فيكي بقى في الحلال براحتي 💋💍، ودلوقتي عادي برضه بس يلا بقى 😂😉. فإن شاء الله نتجمع نقعد مع بعض بقى ونخلص السنة دي عشان نرجع نتكلم كتيرررر زي الأول 🗣️💬✨، وإن شاء الله ربنا يكرمنا بمجموع عالي نفرح بيه حبايبنا ونفرح بيه 🎓🎉، والسنة اللي بعدها نفس الكلام، وإن شاء الله يا حياتي أشوفك كده في الكلية اللي نفسك فيها وتكوني فرحانة ونفضل مع بعض ومهما يحصل نفضل مع بعض لآخر العمر 🏫🌟❤️</p>
+      <p>أحلى وأجمل بنت تمت 17 سنة 🎂👑، أكبر مني يا رخمة بس عادي عادي مش مهم برضه بحبك وهفضل أحبك لآخر العمر يا أحلى وأجمل حاجة في عمري كله 😍💖. وبجد أنا بحبك أوي أوي أوي يا بنوتي 🥹♥️، وإن شاء الله نكون من نصيب بعض يا عمري وحياتي كلها 💍✨، ربنا يخليكي ليا يا كل ما ليا يا أجمل وأحلى بنوتة في الدنيا دي كلها 🌹👸، بحبك أوي أوي أوي يا أم مراد يا قمر ♥️♥️🫂🌍</p>
+      <div class="sig-en">Your love Mido ❤️👑</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const c=document.getElementById('bg'),x=c.getContext('2d');
+let w=c.width=innerWidth,h=c.height=innerHeight;
+onresize=()=>{w=c.width=innerWidth;h=c.height=innerHeight};
+const icons=['🌹','🌸','❤️','✨','🌷','💖'],items=Array.from({length:45},()=>({x:Math.random()*w,y:Math.random()*h,s:Math.random()*16+14,v:Math.random()*1.2+.5,a:Math.random()*Math.PI*2,t:icons[Math.floor(Math.random()*icons.length)]}));
+function anim(){
+  x.clearRect(0,0,w,h);
+  items.forEach(p=>{
+    x.font=p.s+'px serif';
+    x.fillText(p.t,p.x,p.y);
+    p.y-=p.v;p.x+=Math.sin(p.a)*.6;p.a+=.02;
+    if(p.y<-30){p.y=h+30;p.x=Math.random()*w}
+  });
+  requestAnimationFrame(anim);
+}
+anim();
+
+const start=new Date(2026,7,16,0,0,0);
+function tick(){
+  const now=new Date();
+  let y=now.getFullYear()-start.getFullYear(),m=now.getMonth()-start.getMonth(),d=now.getDate()-start.getDate(),h=now.getHours()-start.getHours(),i=now.getMinutes()-start.getMinutes(),s=now.getSeconds()-start.getSeconds();
+  if(s<0){s+=60;i--}
+  if(i<0){i+=60;h--}
+  if(h<0){h+=24;d--}
+  if(d<0){d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();m--}
+  if(m<0){m+=12;y--}
+  if(y<0){y=0;m=0;d=0;h=0;i=0;s=0}
+  document.getElementById('y').textContent=y;
+  document.getElementById('m').textContent=m;
+  document.getElementById('d').textContent=d;
+  document.getElementById('h').textContent=String(h).padStart(2,'0');
+  document.getElementById('i').textContent=String(i).padStart(2,'0');
+  document.getElementById('s').textContent=String(s).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+function openGift(){
+  if(document.getElementById('pw').value.trim()==='16/8'){
+    document.getElementById('lock').style.display='none';
+    document.getElementById('main').style.display='block';
+  }else{
+    document.getElementById('err').style.display='block';
+  }
+}
+</script>
+</body>
+</html>
